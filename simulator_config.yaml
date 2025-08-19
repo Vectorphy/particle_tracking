@@ -1,0 +1,30 @@
+# Simulator Configuration
+
+# Physics settings
+magnetic_field_bz: 2.0  # Tesla, strength of the magnetic field along the z-axis
+
+# Detector geometry
+# Radii of concentric cylindrical detector layers in meters.
+# The simulation starts from the origin (0,0,0).
+detector_layers_radii: [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0] # in meters
+
+# Standard deviation of Gaussian noise to add to hit positions to simulate detector resolution.
+hit_resolution: 0.0001 # in meters (100 microns)
+
+# Event generation
+num_events: 5
+# Range for the number of particles generated per event (inclusive).
+particles_per_event_range: [1, 3]
+
+# Initial particle properties
+# Range for transverse momentum (pT) in GeV/c.
+pt_range_gev: [0.5, 10.0]
+# Range for pseudorapidity (eta).
+eta_range: [-2.5, 2.5]
+# Available particle types and their corresponding integer charge.
+# The script will randomly pick from this list for each particle.
+particle_types:
+  electron: -1
+  muon: -1
+  pion_plus: 1
+  proton: 1
